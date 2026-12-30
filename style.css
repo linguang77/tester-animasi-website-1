@@ -1,0 +1,135 @@
+:root { color-scheme: dark; --gold:#f0b8c4; --cream:#fff1f3; --rose:#f2789a; --blush:#ffc2d1; --plum:#2a0f1e; }
+* { box-sizing:border-box; }
+html,body,#app { width:100%; height:100%; margin:0; overflow:hidden; }
+body { background:#1d0a14; color:var(--cream); font-family:Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
+button { font:inherit; }
+.screen { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; overflow:hidden; opacity:0; visibility:hidden; transition:opacity 1.25s ease,visibility 1.25s; }
+.screen.is-active { opacity:1; visibility:visible; }
+
+/* Popup pembuka — palet romantis plum-rose & blush */
+.ready-modal { position:fixed; z-index:50; inset:0; display:grid; place-items:center; padding:24px; background:radial-gradient(ellipse at 50% 38%,#8a3355 0%,#4a1830 46%,#160812 100%); opacity:1; visibility:visible; transition:opacity .75s ease,visibility .75s; }
+.ready-modal::before { content:""; position:absolute; inset:0; opacity:.35; background-image:radial-gradient(#ffc2d1 1px,transparent 1.4px); background-size:46px 46px; mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent); }
+.ready-modal::after { content:""; position:absolute; inset:0; opacity:.16; background:radial-gradient(circle at 22% 78%,#ff9eb5 0 90px,transparent 130px),radial-gradient(circle at 82% 16%,#ffb37a 0 110px,transparent 160px); filter:blur(18px); pointer-events:none; }
+.ready-modal.is-dismissed { opacity:0; visibility:hidden; pointer-events:none; }
+.ready-card { position:relative; z-index:1; width:min(100%,430px); padding:42px 34px 36px; text-align:center; border:1px solid #f2a7bb66; background:linear-gradient(145deg,#571f3de8,#230a19f2); box-shadow:0 25px 90px #000a,inset 0 0 55px #ff9eb51f,0 0 40px #f2789a22; backdrop-filter:blur(15px); animation:cardAppear 1s both; }
+.ready-star { display:block; color:#ffb3c6; font-size:25px; margin-bottom:17px; text-shadow:0 0 20px #ff8fab; }
+.ready-kicker { margin:0 0 14px; color:#f0a6bc; font:10px Arial,sans-serif; letter-spacing:.3em; }
+.ready-card h1 { margin:0; color:#fff0f3; font-size:clamp(23px,6vw,32px); font-weight:400; letter-spacing:.08em; text-shadow:0 0 24px #f2789a55; }
+.ready-card p#readyMessage { margin:17px 0 28px; color:#f3cbd6; font-size:14px; line-height:1.7; }
+.ready-actions { display:flex; justify-content:center; gap:13px; }
+.answer { min-width:112px; padding:13px 24px; border:1px solid #f2a7bb; letter-spacing:.17em; font:12px Arial,sans-serif; cursor:pointer; transition:background .25s,transform .25s,box-shadow .25s; }
+.answer:hover { transform:translateY(-2px); box-shadow:0 7px 28px #f2789a44; }
+.answer-yes { color:#57122c; background:linear-gradient(135deg,#ffd9e2,#f2789a); border-color:#ffc2d1; font-weight:700; }
+.answer-no { color:#ffd6e0; background:#fff0; border-color:#f2a7bb88; }
+
+/* Kunci tergantung dengan surat di atasnya — romantis rose-gold */
+.intro-screen { background:radial-gradient(ellipse at 50% 44%,#8e3a5c 0%,#4a1830 48%,#170812 100%); }
+.intro-grain { position:absolute; inset:0; opacity:.3; background-image:radial-gradient(#ffc2d1 1px,transparent 1.4px); background-size:53px 53px; mask-image:linear-gradient(transparent,#000 28%,#000 75%,transparent); }
+.intro-glow { position:absolute; width:42vw; height:42vw; border-radius:50%; filter:blur(85px); opacity:.26; pointer-events:none; }
+.intro-glow-a { top:-12%; left:-15%; background:#ff8fab; }
+.intro-glow-b { right:-15%; bottom:-15%; background:#ffb37a; }
+.key-scene { position:relative; z-index:2; display:flex; align-items:center; flex-direction:column; width:min(92vw,520px); padding-top:clamp(12px,5vh,55px); animation:softAppear 1.4s both; }
+.hanging-line { position:absolute; z-index:0; top:-50vh; left:50%; width:2px; height:calc(50vh + 65px); background:linear-gradient(90deg,#8a4a63,#ffd9c2 50%,#9c5674); box-shadow:0 0 8px #ff9eb555; }
+.letter { position:relative; z-index:2; width:min(78vw,340px); padding:27px 17px 18px; color:#6b243d; text-align:center; background:linear-gradient(135deg,#fff6f0 0%,#ffd9e2 55%,#f3b8c6 100%); box-shadow:0 13px 36px #0009,inset 0 0 0 1px #fff0f3,0 0 34px #f2789a33; transform:rotate(-1.7deg); clip-path:polygon(1% 1%,99% 0,98% 99%,2% 100%); }
+.letter::before { content:""; position:absolute; inset:8px; border:1px solid #c46a8a66; pointer-events:none; }
+.letter-kicker { font:9px Arial,sans-serif; letter-spacing:.3em; }
+.letter p { margin:13px 0 9px; font-size:clamp(20px,5vw,27px); line-height:1.22; font-style:italic; letter-spacing:.025em; }
+.letter-flourish { color:#c2527a; font-size:11px; }
+.letter-hole { position:absolute; bottom:-2px; left:50%; width:10px; height:10px; border-radius:50%; background:#a85672; transform:translateX(-50%); box-shadow:inset 0 1px 3px #0007; }
+.key-thread { width:2px; height:35px; background:linear-gradient(90deg,#9c5674,#ffd9c2,#8a4a63); box-shadow:0 0 5px #ff9eb566; }
+.hanging-key { position:relative; z-index:2; display:block; width:min(40vw,175px); height:auto; padding:0; border:0; background:transparent; cursor:pointer; transform-origin:50% 0; filter:drop-shadow(0 12px 12px #0009) drop-shadow(0 0 14px #f2789a40); animation:keySway 4.4s ease-in-out infinite; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.hanging-key svg { display:block; width:100%; height:auto; overflow:visible; }
+.hanging-key:focus-visible { outline:2px solid #ffd9e2; outline-offset:12px; border-radius:20px; }
+.hanging-key:active { animation:none; transform:scale(.94) rotate(2deg); }
+.key-hint { margin:18px 0 0; color:#ffd9e2; font:10px Arial,sans-serif; letter-spacing:.18em; opacity:.85; animation:pulse 2.6s ease-in-out infinite; }
+.intro-footer { position:absolute; bottom:max(25px,env(safe-area-inset-bottom)); margin:0; color:#f0a6bc; opacity:.6; font:9px Arial,sans-serif; letter-spacing:.25em; }
+
+/* Gerbang — rose-gold romantis, jam kecil gaya MP4 di atas */
+.gate-screen { background:radial-gradient(ellipse at 50% 40%,#7a2f4e 0%,#2b0f22 52%,#120612 100%); }
+.gate-stars { position:absolute; inset:0; opacity:.55; background-image:radial-gradient(#ffc2d1 1px,transparent 1.5px); background-size:59px 59px; mask-image:linear-gradient(transparent,#000); }
+.gate-clock { position:absolute; top:max(26px,env(safe-area-inset-top)); left:0; right:0; z-index:8; margin:0; text-align:center; color:#fff0f3; font:300 14px Arial,sans-serif; letter-spacing:.42em; text-indent:.42em; text-shadow:0 1px 10px #0009,0 0 14px #f2789a66; opacity:0; animation:fadeText 1.2s .15s forwards; }
+.gate-heading { position:absolute; top:max(13vh,64px); z-index:8; margin:0; padding:0 20px; font-size:clamp(16px,4vw,22px); font-style:italic; color:#ffe3ec; text-align:center; text-shadow:0 0 18px #f2789a55; opacity:0; animation:fadeText 1.2s .3s forwards; }
+.gate-stage { position:relative; width:min(88vw,560px); height:min(57vh,590px); min-height:340px; margin-top:35px; perspective:1200px; filter:drop-shadow(0 22px 28px #000a); }
+.gate-arch { position:absolute; z-index:0; left:8%; right:8%; top:-6%; height:24%; border:13px solid #c9857f; border-bottom:0; border-radius:50% 50% 0 0/100% 100% 0 0; background:linear-gradient(#5c243f,#2a1020); box-shadow:inset 0 8px 16px #0009,0 -4px 18px #f2789a44; }
+.gate-pillar { position:absolute; z-index:2; top:8%; bottom:0; width:12%; border:3px solid #d99a8a; background:linear-gradient(90deg,#4a2438,#a06a72 45%,#3a1c2c); box-shadow:inset 0 0 18px #0009,0 0 12px #0008; }
+.gate-pillar::before,.gate-pillar::after { content:""; position:absolute; left:-17%; width:134%; height:9%; background:linear-gradient(#f0b8a4,#7a3a56); border:2px solid #e8a58f; }
+.gate-pillar::before { top:-3%; }.gate-pillar::after { bottom:-2%; }
+.gate-pillar i { position:absolute; inset:12% 18%; border-left:1px solid #ffc2d166; border-right:1px solid #ffb3c655; }
+.pillar-left { left:4%; }.pillar-right { right:4%; }
+.gate-leaf { position:absolute; z-index:3; top:14%; bottom:2%; width:41%; border:4px solid #d99a8a; background:linear-gradient(90deg,#2a1020,#5c2a44 50%,#22101e); box-shadow:inset 0 0 0 5px #331626,inset 0 0 25px #000,0 0 8px #000; transform-style:preserve-3d; transition:transform 2.6s cubic-bezier(.18,.75,.2,1); }
+.gate-left { left:11%; transform-origin:left center; }.gate-right { right:11%; transform-origin:right center; }
+.gate-bars { position:absolute; inset:5% 7%; border:2px solid #e0a08e; background:repeating-linear-gradient(90deg,transparent 0 19px,#eda68f 20px 22px,#2b1220 23px 26px),repeating-linear-gradient(0deg,transparent 0 65px,#e8a58f 66px 70px,#2b1220 71px 74px); }
+.gate-scroll { position:absolute; left:18%; right:18%; top:11%; height:48%; border:2px solid #f0b8c4; border-radius:50% 50% 7px 7px; opacity:.75; }
+.gate-scroll::before { content:""; position:absolute; left:29%; top:13%; width:42%; height:72%; border:2px solid #f0b8c4; border-radius:50% 50% 0 0; }
+.gate-center { position:absolute; left:50%; bottom:13%; width:27px; height:27px; border:2px solid #ffc2d1; transform:translateX(-50%) rotate(45deg); box-shadow:0 0 12px #f2789a55; }
+/* Gembok kecil menempel di daun pintu kanan (ikut bergerak saat pintu membuka) */
+.lock-body { position:absolute; z-index:6; left:5%; top:45%; width:19%; aspect-ratio:1; border:2px solid #ffd9c2; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffe9d2,#e8a87e 38%,#b06a8a 72%,#7c4258); box-shadow:inset 0 2px 6px #fff8,inset 0 -6px 12px #0007,0 4px 14px #000a,0 0 18px #f2789a44; }
+.lock-ring { position:absolute; inset:14%; border-radius:50%; border:2px solid #8a4a63aa; box-shadow:inset 0 1px 3px #0008,0 1px 0 #ffe9d255; }
+.lock-hole { position:absolute; left:50%; top:50%; width:15px; height:25px; transform:translate(-50%,-42%); background:#1c0a14; clip-path:polygon(38% 4%,62% 4%,86% 26%,80% 100%,20% 100%,14% 26%); }
+.lock-screw { position:absolute; width:11%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff3da,#a66b2b); box-shadow:inset 0 0 2px #0009; }
+.screw-tl { left:16%; top:16%; } .screw-br { right:16%; bottom:16%; }
+.lock-glint { position:absolute; z-index:10; left:54%; top:55.5%; transform:translate(-50%,-50%) scale(.4); color:#fff3b0; font-size:30px; opacity:0; text-shadow:0 0 12px #ffe27a,0 0 26px #ffb3c6; pointer-events:none; }
+.gate-screen.unlocking .lock-glint { animation:glintFlash .55s 2.45s ease-out both; }
+/* Pivot putaran tepat di lubang kunci (62% lebar elemen), semua fase
+   animasi dalam satu lintasan agar tidak ada lonjakan antaranimasi. */
+.moving-key { position:absolute; z-index:9; width:120px; left:54%; top:55.5%; opacity:0; transform:translate(-62%,-46%) rotate(-24deg); transform-origin:62% 50%; filter:drop-shadow(0 5px 8px #000); }
+.moving-key svg { display:block; width:100%; }
+.gate-screen.unlocking .moving-key { animation:keyToLock 3s .15s cubic-bezier(.3,.7,.3,1) forwards; }
+.gate-screen.opening .gate-left { transform:rotateY(-112deg); }
+.gate-screen.opening .gate-right { transform:rotateY(112deg); }
+.gate-screen.opening .moving-key { opacity:0; transition:opacity .35s .9s; }
+/* Setelah gerbang terbuka: zoom out lalu memudar keluar sebelum taman */
+.gate-screen.zooming .gate-stage { animation:gateZooming 1.8s ease-in forwards; }
+.gate-caption { position:absolute; bottom:max(7vh,28px); z-index:8; margin:0; color:#ffd9e2; font-size:13px; font-style:italic; letter-spacing:.04em; text-align:center; text-shadow:0 0 14px #f2789a55; }
+
+/* Scene Three.js */
+.garden-screen { display:block; background:#080f22; }
+#garden3D { position:absolute; inset:0; display:block; width:100%; height:100%; outline:0; touch-action:none; cursor:grab; }
+#garden3D:active { cursor:grabbing; }
+.garden-hint { position:absolute; z-index:2; left:max(17px,env(safe-area-inset-left)); bottom:max(18px,env(safe-area-inset-bottom)); margin:0; color:#ffe3ec; opacity:.55; font:9px Arial,sans-serif; letter-spacing:.2em; pointer-events:none; text-shadow:0 1px 8px #000a; }
+.garden-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,#05091425 0%,transparent 25%,transparent 72%,#05091460 100%),radial-gradient(ellipse at center,transparent 45%,#0206103d 100%); }
+/* Jam taman persis MP4: kecil, di atas tengah, huruf renggang, ikon matahari/bulan */
+.garden-info { position:absolute; z-index:2; top:max(22px,env(safe-area-inset-top)); left:0; right:0; text-align:center; color:#fff8f1; pointer-events:none; text-shadow:0 1px 8px #14060ccc,0 0 14px #ffb37a55; opacity:0; transition:opacity .5s linear; }
+.garden-clock { margin:0; font:300 clamp(13px,2.6vw,16px)/1.2 Arial,sans-serif; letter-spacing:.42em; text-indent:.42em; }
+/* Teks pembuka taman persis MP4 (muncul saat spiral turun, lalu memudar) */
+.garden-intro-text { position:absolute; z-index:2; top:9%; left:0; right:0; padding:0 18px; text-align:center; color:#fff8f1; pointer-events:none; opacity:0; text-shadow:0 2px 16px #14060c99,0 0 22px #ffb37a66; }
+.gi-kicker { display:block; font:10px Arial,sans-serif; letter-spacing:.55em; text-indent:.55em; }
+.gi-title { display:block; margin-top:11px; font-size:clamp(27px,6.4vw,46px); line-height:1.15; letter-spacing:.01em; }
+.gi-sub { display:block; margin-top:9px; font-style:italic; font-size:clamp(15px,3.6vw,23px); line-height:1.5; }
+.loading-note { position:absolute; z-index:3; left:50%; top:50%; transform:translate(-50%,-50%); padding:12px 17px; color:#ffd9e2; background:#2a0f1ecc; border:1px solid #f2a7bb66; font:10px Arial,sans-serif; letter-spacing:.2em; white-space:nowrap; transition:opacity .6s; }
+.loading-note.is-hidden { opacity:0; pointer-events:none; }
+.garden-controls { position:absolute; z-index:4; right:17px; bottom:max(18px,env(safe-area-inset-bottom)); display:flex; gap:9px; align-items:center; }
+.garden-controls button { border:1px solid #f2a7bb77; color:#ffe0e8; background:#2b0f22aa; backdrop-filter:blur(8px); cursor:pointer; }
+#soundHint { width:35px; height:35px; border-radius:50%; font-size:19px; }
+#restartButton { padding:10px 14px; border-radius:30px; font:9px Arial,sans-serif; letter-spacing:.12em; }
+
+/* Penutup setelah lagu selesai */
+.closing-screen { position:absolute; z-index:60; inset:0; display:grid; place-items:center; padding:24px; background:radial-gradient(ellipse at 50% 42%,#5c243f 0%,#2b0f22 52%,#120612 100%); opacity:0; visibility:hidden; transition:opacity 1s ease,visibility 1s; }
+.closing-screen.is-visible { opacity:1; visibility:visible; }
+.closing-card { text-align:center; animation:cardAppear 1s both; }
+.closing-star { display:block; color:#ffb3c6; font-size:26px; margin-bottom:18px; text-shadow:0 0 20px #ff8fab; }
+.closing-text { margin:0 0 30px; color:#fff0f3; font-size:clamp(28px,7vw,44px); font-style:italic; letter-spacing:.04em; text-shadow:0 0 24px #f2789a66; }
+#closingRestart { min-width:160px; padding:13px 24px; border:1px solid #ffc2d1; border-radius:30px; color:#57122c; background:linear-gradient(135deg,#ffd9e2,#f2789a); font:700 12px Arial,sans-serif; letter-spacing:.17em; cursor:pointer; transition:transform .25s,box-shadow .25s; }
+#closingRestart:hover { transform:translateY(-2px); box-shadow:0 7px 28px #f2789a55; }
+#soundHint.is-muted { opacity:.45; }
+
+@keyframes cardAppear { from {opacity:0;transform:translateY(17px) scale(.98)} to {opacity:1;transform:none} }
+@keyframes softAppear { from {opacity:0;transform:translateY(15px)} to {opacity:1;transform:none} }
+@keyframes keySway { 0%,100% {transform:rotate(-3deg)} 50% {transform:rotate(3deg)} }
+@keyframes pulse { 0%,100% {opacity:.55} 50% {opacity:1} }
+@keyframes fadeText { to {opacity:1} }
+@keyframes keyToLock {
+  0% {opacity:0;transform:translate(-62%,55%) rotate(-24deg) scale(1);clip-path:inset(0 0 0 0)}
+  10% {opacity:1}
+  30% {opacity:1;transform:translate(-62%,-46%) rotate(-6deg) scale(.96);clip-path:inset(0 0 0 0)}
+  44% {opacity:1;transform:translate(-62%,-46%) rotate(0deg) scale(.92);clip-path:inset(0 30% 0 0)}
+  52% {opacity:0;transform:translate(-62%,-46%) rotate(0deg) scale(.9);clip-path:inset(0 42% 0 0)}
+  75% {opacity:1;transform:translate(-62%,-46%) rotate(0deg) scale(.92);clip-path:inset(0 42% 0 0)}
+  100% {opacity:0;transform:translate(-62%,-46%) rotate(0deg) scale(.92);clip-path:inset(0 100% 0 0)}
+}
+@keyframes glintFlash { 0% {opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)} 35% {opacity:0.5} 100% {opacity:0;transform:translate(-50%,-135%) scale(1) rotate(40deg)} }
+@keyframes gateZoomIn { 0% {transform:scale(1);opacity:1} 45% {opacity:1} 100% {transform:scale(.55);opacity:0} }
+@media(max-width:480px) { .ready-card {padding:34px 20px 29px}.gate-stage {width:94vw;height:min(55vh,520px);min-height:310px}.gate-heading {top:11vh}.gate-caption {bottom:9vh}.letter {width:min(80vw,315px)} }
+/* Layar pendek (landscape HP/desktop kecil): kecilkan rangkaian surat+kunci agar tidak terpotong */
+@media(max-height:640px) { .key-scene {padding-top:6px}.letter {width:min(70vw,300px);padding:15px 14px 10px}.letter p {margin:7px 0 5px;font-size:19px}.key-thread {height:18px}.hanging-key {width:min(30vw,116px)}.key-hint {margin-top:9px}.gate-stage {height:min(54vh,590px);min-height:260px}.gate-heading {top:12vh} }
+@media(prefers-reduced-motion:reduce) {*,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.screen,.gate-leaf {transition-duration:.01ms!important}}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a0f1e">
+  <meta name="description" content="Sebuah taman bunga yang menempuh senja keemasan hingga malam berbintang, berakhir dengan pesan untukmu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <title>DIKA LAGI DIKA LAGI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <!-- POPUP PEMBUKA -->
+    <section id="readyModal" class="ready-modal" role="dialog" aria-modal="true" aria-labelledby="readyTitle">
+      <div class="ready-card">
+        <span class="ready-star" aria-hidden="true">👀</span>
+        <p class="ready-kicker">HOLA</p>
+        <h1 id="readyTitle">APAKAH ANDA SIAP?</h1>
+        <p id="readyMessage">Ada yang menunggumu di balik ini.</p>
+        <div class="ready-actions">
+          <button id="yesButton" class="answer answer-yes" type="button">IYA</button>
+          <button id="noButton" class="answer answer-no" type="button">TIDAK</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR KUNCI DAN SURAT -->
+    <section id="introScreen" class="screen intro-screen" aria-hidden="true">
+      <div class="intro-grain"></div>
+      <div class="intro-glow intro-glow-a"></div>
+      <div class="intro-glow intro-glow-b"></div>
+      <div class="key-scene">
+        <div class="hanging-line"></div>
+        <div class="letter">
+          <p>SELAMAT MENEMPUH<br>PERJALAN BARU</p>
+          <span class="letter-flourish">✦　✦　✦</span>
+          <span class="letter-hole"></span>
+        </div>
+        <div class="key-thread"></div>
+        <button id="touchKey" class="hanging-key" type="button" aria-label="Sentuh kunci untuk membuka gerbang">
+          <svg viewBox="0 0 180 300" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldMetal" gradientUnits="userSpaceOnUse" x1="20" y1="10" x2="160" y2="290">
+                <stop offset="0" stop-color="#fff6e8"/><stop offset=".18" stop-color="#eda87e"/>
+                <stop offset=".36" stop-color="#ffd9c2"/><stop offset=".62" stop-color="#c46a8a"/>
+                <stop offset=".82" stop-color="#f2b79d"/><stop offset="1" stop-color="#8a4a63"/>
+              </linearGradient>
+              <filter id="metalGlow" x="-80%" y="-40%" width="260%" height="190%">
+                <feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g fill="none" stroke="url(#goldMetal)" stroke-linecap="round" stroke-linejoin="round" filter="url(#metalGlow)">
+              <circle cx="90" cy="66" r="45" stroke-width="13"/>
+              <circle cx="90" cy="66" r="27" stroke-width="4" opacity=".85"/>
+              <path d="M90 111 V264" stroke-width="16"/>
+              <path d="M90 209 H139 V238 H120 V264" stroke-width="13"/>
+              <path d="M90 160 H55 V184 H71" stroke-width="10"/>
+            </g>
+            <path d="M64 45 Q90 25 116 45" fill="none" stroke="#fff8df" stroke-width="3" opacity=".8"/>
+            <circle cx="90" cy="66" r="6" fill="#fff4ca" opacity=".55"/>
+          </svg>
+        </button>
+        <p class="key-hint">SENTUH KUNCI UNTUK MEMULAI</p>
+      </div>
+    </section>
+
+    <!-- GERBANG -->
+    <section id="gateScreen" class="screen gate-screen" aria-hidden="true">
+      <div class="gate-stars"></div>
+      <p class="gate-clock" aria-hidden="true">18:00 <span>☀</span></p>
+      <p class="gate-heading">Satu langkah kecil menuju surga.</p>
+      <div class="gate-stage">
+        <div class="gate-arch"></div>
+        <div class="gate-pillar pillar-left"><i></i></div>
+        <div class="gate-pillar pillar-right"><i></i></div>
+        <div class="gate-leaf gate-left"><div class="gate-bars"></div><div class="gate-scroll"></div><div class="gate-center"></div></div>
+        <div class="gate-leaf gate-right"><div class="gate-bars"></div><div class="gate-scroll"></div><div class="gate-center"></div><div class="lock-body"><span class="lock-ring"></span><span class="lock-hole"></span><i class="lock-screw screw-tl"></i><i class="lock-screw screw-br"></i></div></div>
+        <div class="lock-glint" aria-hidden="true">✦</div>
+        <div id="movingKey" class="moving-key" aria-hidden="true">
+          <svg viewBox="0 0 180 90"><defs><linearGradient id="movingGold" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="170" y2="82"><stop stop-color="#fff6e0"/><stop offset=".35" stop-color="#eec27f"/><stop offset=".65" stop-color="#c08a4e"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient></defs><g fill="none" stroke="url(#movingGold)" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="45" r="23" stroke-width="9"/><circle cx="42" cy="22" r="9" stroke-width="7"/><circle cx="42" cy="68" r="9" stroke-width="7"/><circle cx="19" cy="45" r="9" stroke-width="7"/><path d="M62 45 H162" stroke-width="10"/><path d="M70 33 V57 M80 35 V55" stroke-width="6"/><path d="M132 45 V66 H147 V56 H155 V66 H164 V45" stroke-width="8"/></g><g fill="none" stroke="#fff3d0" stroke-width="2.5" stroke-linecap="round" opacity=".75"><path d="M28 32 A23 23 0 0 1 52 25"/><path d="M66 41 H158"/></g><path d="M132 50 V63 H147 V54 H155 V63 H164 V50 Z" fill="url(#movingGold)" opacity=".55"/></svg>
+        </div>
+      </div>
+      <p id="gateCaption" class="gate-caption">Kunci ini akan membuka gerbang...</p>
+    </section>
+
+    <!-- TAMAN BUNGA 3D -->
+    <section id="gardenScreen" class="screen garden-screen" aria-hidden="true">
+      <canvas id="garden3D" aria-label="Taman bunga tiga dimensi dari senja hingga malam berbintang"></canvas>
+      <div class="garden-shade"></div>
+      <div class="garden-intro-text" aria-hidden="true">
+        <span class="gi-kicker">RVLMRDIKA SAY</span>
+        <span class="gi-title">"I LOVES FLOWERS..."</span>
+        <span class="gi-sub">thats why I coded he a garden<br>that never wilts</span>
+      </div>
+      <div class="garden-info">
+        <p class="garden-clock"><span id="gardenClock">18:00</span> <span id="gardenClockIcon">☀</span></p>
+      </div>
+      <div id="loadingNote" class="loading-note">...</div>
+      <p class="garden-hint" aria-hidden="true">GESER UNTUK MELIHAT KE SAMPING</p>
+      <div class="garden-controls">
+        <button id="soundHint" type="button" title="Musik: Hanya Untukmu — Ten2Five (klik untuk jeda/putar)" aria-label="Putar atau jeda musik">♪</button>
+        <button id="restartButton" type="button">ULANGI PERJALANAN</button>
+      </div>
+    </section>
+
+    <!-- MUSIK: letakkan file hanya-untukmu.mp3 di folder yang sama dengan index.html -->
+    <audio id="bgm" preload="auto" src="hanya-untukmu.mp3"></audio>
+
+    <!-- PENUTUP: muncul saat lagu selesai diputar -->
+    <section id="closingScreen" class="closing-screen" aria-hidden="true">
+      <div class="closing-card">
+        <span class="closing-star" aria-hidden="true">✦</span>
+        <p class="closing-text">"bintangnya kok ga ada" <br> AHH MOMENT</p>
+        <button id="closingRestart" type="button">MAKASIH \(0_0)/</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
